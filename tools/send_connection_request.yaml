@@ -1,0 +1,25 @@
+identity:
+  name: send_connection_request
+  author: taplio
+  label:
+    en_US: Send Connection Request
+    zh_Hans: 发送人脉邀请
+description:
+  human:
+    en_US: Queues a LinkedIn connection request, without a note, under the user's name. Taplio sends it on the account's sending schedule; it can be cancelled until then. Requires the Pro plan.
+    zh_Hans: 以用户身份排队发送 LinkedIn 人脉邀请（不附留言），按账户的发送计划发出，在此之前可以取消。需要 Pro 套餐。
+  llm: 'Queues a LinkedIn connection request, without a note, under the user''s name. Taplio sends it on the account''s sending schedule; it can be cancelled until then. Requires the Pro plan. This acts on LinkedIn under the user''s name: only call it when the user explicitly asked for it.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: LinkedIn Username
+    zh_Hans: LinkedIn 用户名
+  human_description:
+    en_US: 'The public username at the end of the profile URL: jane-doe for linkedin.com/in/jane-doe.'
+  llm_description: 'The public username at the end of the profile URL: jane-doe for linkedin.com/in/jane-doe.'
+  form: llm
+extra:
+  python:
+    source: tools/send_connection_request.py

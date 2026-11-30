@@ -1,0 +1,45 @@
+identity:
+  name: create_comment_draft
+  author: taplio
+  label:
+    en_US: Create Comment Draft
+    zh_Hans: 创建评论草稿
+description:
+  human:
+    en_US: Creates a comment, or a reply to a comment, on a LinkedIn post as a Taplio draft. Nothing is posted until the draft is sent. Requires the Growth plan or above.
+    zh_Hans: 以 Taplio 草稿的形式为 LinkedIn 帖子创建评论或回复。发送之前不会发布。需要 Growth 及以上套餐。
+  llm: Creates a comment, or a reply to a comment, on a LinkedIn post as a Taplio draft. Nothing is posted until the draft is sent. Requires the Growth plan or above.
+parameters:
+- name: post_urn
+  type: string
+  required: true
+  label:
+    en_US: Post URN
+    zh_Hans: 帖子 URN
+  human_description:
+    en_US: The LinkedIn post urn, such as urn:li:activity:7361375991576829952, as returned by Find Posts to Comment On.
+  llm_description: The LinkedIn post urn, such as urn:li:activity:7361375991576829952, as returned by Find Posts to Comment On.
+  form: llm
+- name: content
+  type: string
+  required: true
+  label:
+    en_US: Comment Text
+    zh_Hans: 评论正文
+  human_description:
+    en_US: The text of the comment, up to 1,250 characters.
+  llm_description: The text of the comment, up to 1,250 characters.
+  form: llm
+- name: comment_id
+  type: string
+  required: false
+  label:
+    en_US: Reply to Comment
+    zh_Hans: 回复的评论
+  human_description:
+    en_US: Optional. The comment urn to reply to, as returned by Find Comments to Reply To. Leave empty to comment on the post itself.
+  llm_description: Optional. The comment urn to reply to, as returned by Find Comments to Reply To. Leave empty to comment on the post itself.
+  form: llm
+extra:
+  python:
+    source: tools/create_comment_draft.py

@@ -1,0 +1,22 @@
+# Only runtime files go into the .difypkg
+.git/
+.github/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+.env.*
+*.difypkg
+dist/
+tests/
+scripts/
+pyproject.toml
+CHANGELOG.md
+CLAUDE.md
+AGENTS.md
+.difyignore
+.gitignore

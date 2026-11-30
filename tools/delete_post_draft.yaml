@@ -1,0 +1,25 @@
+identity:
+  name: delete_post_draft
+  author: taplio
+  label:
+    en_US: Delete Post Draft
+    zh_Hans: 删除帖子草稿
+description:
+  human:
+    en_US: Deletes a Taplio post draft.
+    zh_Hans: 删除一个 Taplio 帖子草稿。
+  llm: Deletes a Taplio post draft.
+parameters:
+- name: draft_id
+  type: string
+  required: true
+  label:
+    en_US: Draft ID
+    zh_Hans: 草稿 ID
+  human_description:
+    en_US: The ID of a Taplio post draft, as returned by Create Post Draft or List Post Drafts.
+  llm_description: The ID of a Taplio post draft, as returned by Create Post Draft or List Post Drafts.
+  form: llm
+extra:
+  python:
+    source: tools/delete_post_draft.py

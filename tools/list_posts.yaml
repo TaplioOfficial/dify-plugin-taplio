@@ -1,0 +1,80 @@
+identity:
+  name: list_posts
+  author: taplio
+  label:
+    en_US: List Posts
+    zh_Hans: 列出帖子
+description:
+  human:
+    en_US: Lists the user's scheduled, sending or published LinkedIn posts in Taplio.
+    zh_Hans: 列出用户在 Taplio 中已排期、发送中或已发布的 LinkedIn 帖子。
+  llm: Lists the user's scheduled, sending or published LinkedIn posts in Taplio.
+parameters:
+- name: status
+  type: select
+  required: false
+  label:
+    en_US: Status
+    zh_Hans: 状态
+  human_description:
+    en_US: Optional. Only posts with this status.
+  llm_description: Optional. Only posts with this status.
+  form: llm
+  options:
+  - value: scheduled
+    label:
+      en_US: Scheduled
+      zh_Hans: 已排期
+  - value: sending
+    label:
+      en_US: Sending
+      zh_Hans: 发送中
+  - value: sent
+    label:
+      en_US: Published
+      zh_Hans: 已发布
+- name: from
+  type: string
+  required: false
+  label:
+    en_US: From
+    zh_Hans: 开始日期
+  human_description:
+    en_US: Optional. Only posts on or after this date (YYYY-MM-DD or ISO 8601). For scheduled posts it is the publish date, otherwise the creation or publish date.
+  llm_description: Optional. Only posts on or after this date (YYYY-MM-DD or ISO 8601). For scheduled posts it is the publish date, otherwise the creation or publish date.
+  form: llm
+- name: to
+  type: string
+  required: false
+  label:
+    en_US: To
+    zh_Hans: 结束日期
+  human_description:
+    en_US: Optional. Only posts on or before this date (YYYY-MM-DD or ISO 8601).
+  llm_description: Optional. Only posts on or before this date (YYYY-MM-DD or ISO 8601).
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Max Results
+    zh_Hans: 最大结果数
+  human_description:
+    en_US: How many items to return, from 1 to 50. Defaults to 10.
+  llm_description: How many items to return, from 1 to 50. Defaults to 10.
+  form: llm
+  default: 10
+  min: 1
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: Cursor
+    zh_Hans: 分页游标
+  human_description:
+    en_US: Optional. The next_cursor value from a previous call, to get the next page.
+  llm_description: Optional. The next_cursor value from a previous call, to get the next page.
+  form: llm
+extra:
+  python:
+    source: tools/list_posts.py

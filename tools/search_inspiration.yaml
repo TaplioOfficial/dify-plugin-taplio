@@ -1,0 +1,87 @@
+identity:
+  name: search_inspiration
+  author: taplio
+  label:
+    en_US: Search Inspiration Posts
+    zh_Hans: 搜索灵感帖子
+description:
+  human:
+    en_US: Searches high-performing LinkedIn posts in the Taplio inspiration library. Each search counts toward a daily allowance (50 on Starter and the trial, 150 on Growth, 300 on Pro).
+    zh_Hans: 在 Taplio 灵感库中搜索表现优秀的 LinkedIn 帖子。每次搜索计入每日额度（Starter 和试用 50 次，Growth 150 次，Pro 300 次）。
+  llm: Searches high-performing LinkedIn posts in the Taplio inspiration library. Each search counts toward a daily allowance (50 on Starter and the trial, 150 on Growth, 300 on Pro).
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Keywords
+    zh_Hans: 关键词
+  human_description:
+    en_US: What the posts should be about.
+  llm_description: What the posts should be about.
+  form: llm
+- name: author
+  type: string
+  required: false
+  label:
+    en_US: Author
+    zh_Hans: 作者
+  human_description:
+    en_US: 'Optional. Only posts by this member: their linkedin.com/in/ URL or the username after /in/.'
+  llm_description: 'Optional. Only posts by this member: their linkedin.com/in/ URL or the username after /in/.'
+  form: llm
+- name: lang
+  type: string
+  required: false
+  label:
+    en_US: Language
+    zh_Hans: 语言
+  human_description:
+    en_US: Optional. A language code such as en or fr.
+  llm_description: Optional. A language code such as en or fr.
+  form: llm
+- name: min_likes
+  type: number
+  required: false
+  label:
+    en_US: Minimum Likes
+    zh_Hans: 最少点赞数
+  human_description:
+    en_US: Optional. Only posts with at least this many likes.
+  llm_description: Optional. Only posts with at least this many likes.
+  form: llm
+- name: max_days_old
+  type: number
+  required: false
+  label:
+    en_US: Maximum Age in Days
+    zh_Hans: 最长天数
+  human_description:
+    en_US: Optional. Only posts published in the last N days, up to 365.
+  llm_description: Optional. Only posts published in the last N days, up to 365.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Max Results
+    zh_Hans: 最大结果数
+  human_description:
+    en_US: How many items to return, from 1 to 50. Defaults to 10.
+  llm_description: How many items to return, from 1 to 50. Defaults to 10.
+  form: llm
+  default: 10
+  min: 1
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: Cursor
+    zh_Hans: 分页游标
+  human_description:
+    en_US: Optional. The next_cursor value from a previous call, to get the next page.
+  llm_description: Optional. The next_cursor value from a previous call, to get the next page.
+  form: llm
+extra:
+  python:
+    source: tools/search_inspiration.py

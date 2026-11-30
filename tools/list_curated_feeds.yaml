@@ -1,0 +1,15 @@
+identity:
+  name: list_curated_feeds
+  author: taplio
+  label:
+    en_US: List Curated Feeds
+    zh_Hans: 列出精选信息流
+description:
+  human:
+    en_US: Lists the curated creator feeds available in Taplio, to use with Find Posts to Comment On.
+    zh_Hans: 列出 Taplio 中可用的精选创作者信息流，可配合“查找值得评论的帖子”使用。
+  llm: Lists the curated creator feeds available in Taplio, to use with Find Posts to Comment On.
+parameters: []
+extra:
+  python:
+    source: tools/list_curated_feeds.py

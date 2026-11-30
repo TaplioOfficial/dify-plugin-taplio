@@ -1,0 +1,25 @@
+identity:
+  name: send_comment_draft
+  author: taplio
+  label:
+    en_US: Send Comment Draft
+    zh_Hans: 发送评论草稿
+description:
+  human:
+    en_US: Queues a Taplio comment draft for posting. Taplio posts it on LinkedIn under the user's name minutes to hours later; it can be cancelled until then. Requires the Growth plan or above.
+    zh_Hans: 将 Taplio 评论草稿加入发送队列。Taplio 会在几分钟到几小时内以用户身份发布到 LinkedIn，在此之前可以取消。需要 Growth 及以上套餐。
+  llm: 'Queues a Taplio comment draft for posting. Taplio posts it on LinkedIn under the user''s name minutes to hours later; it can be cancelled until then. Requires the Growth plan or above. This acts on LinkedIn under the user''s name: only call it when the user explicitly asked for it.'
+parameters:
+- name: comment_draft_id
+  type: string
+  required: true
+  label:
+    en_US: Comment Draft ID
+    zh_Hans: 评论草稿 ID
+  human_description:
+    en_US: The ID of a Taplio comment draft, as returned by Create Comment Draft or List Comment Drafts.
+  llm_description: The ID of a Taplio comment draft, as returned by Create Comment Draft or List Comment Drafts.
+  form: llm
+extra:
+  python:
+    source: tools/send_comment_draft.py

@@ -1,0 +1,38 @@
+version: 0.1.0
+type: plugin
+author: taplio
+name: taplio_linkedin
+label:
+  en_US: Taplio for LinkedIn
+  zh_Hans: Taplio for LinkedIn
+description:
+  en_US: Draft, schedule and publish LinkedIn posts, engage with posts and comments, search leads and read analytics with Taplio.
+  zh_Hans: 使用 Taplio 撰写、排期和发布 LinkedIn 帖子，与帖子和评论互动，搜索潜在客户并查看数据。
+icon: icon.svg
+icon_dark: icon-dark.svg
+created_at: 2026-11-30T20:00:00.000000+01:00
+privacy: PRIVACY.md
+repo: https://github.com/TaplioOfficial/dify-plugin-taplio
+contact: support@taplio.com
+tags:
+  - social
+  - business
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/taplio.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.7.0
+network:
+  domains:
+    - api.taplio.com

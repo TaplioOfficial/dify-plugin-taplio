@@ -1,0 +1,25 @@
+identity:
+  name: get_connection_request
+  author: taplio
+  label:
+    en_US: Get Connection Request
+    zh_Hans: 获取人脉邀请
+description:
+  human:
+    en_US: Gets a connection request sent through Taplio with its status. Requires the Pro plan.
+    zh_Hans: 获取通过 Taplio 发送的人脉邀请及其状态。需要 Pro 套餐。
+  llm: Gets a connection request sent through Taplio with its status. Requires the Pro plan.
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: LinkedIn Username
+    zh_Hans: LinkedIn 用户名
+  human_description:
+    en_US: 'The public username at the end of the profile URL: jane-doe for linkedin.com/in/jane-doe.'
+  llm_description: 'The public username at the end of the profile URL: jane-doe for linkedin.com/in/jane-doe.'
+  form: llm
+extra:
+  python:
+    source: tools/get_connection_request.py

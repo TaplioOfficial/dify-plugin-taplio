@@ -1,0 +1,35 @@
+identity:
+  name: update_comment_draft
+  author: taplio
+  label:
+    en_US: Update Comment Draft
+    zh_Hans: 更新评论草稿
+description:
+  human:
+    en_US: Replaces the text of a Taplio comment draft that has not been sent yet. Requires the Growth plan or above.
+    zh_Hans: 替换尚未发送的 Taplio 评论草稿的正文。需要 Growth 及以上套餐。
+  llm: Replaces the text of a Taplio comment draft that has not been sent yet. Requires the Growth plan or above.
+parameters:
+- name: comment_draft_id
+  type: string
+  required: true
+  label:
+    en_US: Comment Draft ID
+    zh_Hans: 评论草稿 ID
+  human_description:
+    en_US: The ID of a Taplio comment draft, as returned by Create Comment Draft or List Comment Drafts.
+  llm_description: The ID of a Taplio comment draft, as returned by Create Comment Draft or List Comment Drafts.
+  form: llm
+- name: content
+  type: string
+  required: true
+  label:
+    en_US: Comment Text
+    zh_Hans: 评论正文
+  human_description:
+    en_US: The text of the comment, up to 1,250 characters.
+  llm_description: The text of the comment, up to 1,250 characters.
+  form: llm
+extra:
+  python:
+    source: tools/update_comment_draft.py

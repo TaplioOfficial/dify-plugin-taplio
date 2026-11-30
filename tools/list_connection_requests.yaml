@@ -1,0 +1,37 @@
+identity:
+  name: list_connection_requests
+  author: taplio
+  label:
+    en_US: List Connection Requests
+    zh_Hans: 列出人脉邀请
+description:
+  human:
+    en_US: Lists the connection requests sent through Taplio, newest first. Requires the Pro plan.
+    zh_Hans: 列出通过 Taplio 发送的人脉邀请，最新的在前。需要 Pro 套餐。
+  llm: Lists the connection requests sent through Taplio, newest first. Requires the Pro plan.
+parameters:
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Max Results
+    zh_Hans: 最大结果数
+  human_description:
+    en_US: How many items to return, from 1 to 50. Defaults to 10.
+  llm_description: How many items to return, from 1 to 50. Defaults to 10.
+  form: llm
+  default: 10
+  min: 1
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: Cursor
+    zh_Hans: 分页游标
+  human_description:
+    en_US: Optional. The next_cursor value from a previous call, to get the next page.
+  llm_description: Optional. The next_cursor value from a previous call, to get the next page.
+  form: llm
+extra:
+  python:
+    source: tools/list_connection_requests.py

@@ -1,0 +1,25 @@
+identity:
+  name: get_post_draft
+  author: taplio
+  label:
+    en_US: Get Post Draft
+    zh_Hans: 获取帖子草稿
+description:
+  human:
+    en_US: Gets a Taplio post draft by its ID.
+    zh_Hans: 按 ID 获取 Taplio 帖子草稿。
+  llm: Gets a Taplio post draft by its ID.
+parameters:
+- name: draft_id
+  type: string
+  required: true
+  label:
+    en_US: Draft ID
+    zh_Hans: 草稿 ID
+  human_description:
+    en_US: The ID of a Taplio post draft, as returned by Create Post Draft or List Post Drafts.
+  llm_description: The ID of a Taplio post draft, as returned by Create Post Draft or List Post Drafts.
+  form: llm
+extra:
+  python:
+    source: tools/get_post_draft.py

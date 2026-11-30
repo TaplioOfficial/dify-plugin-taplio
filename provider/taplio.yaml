@@ -1,0 +1,65 @@
+identity:
+  author: taplio
+  name: taplio_linkedin
+  label:
+    en_US: Taplio for LinkedIn
+    zh_Hans: Taplio for LinkedIn
+  description:
+    en_US: Draft, schedule and publish LinkedIn posts, find posts and comments worth engaging with, queue likes, comments and connection requests, search leads and read analytics with Taplio.
+    zh_Hans: 使用 Taplio 撰写、排期和发布 LinkedIn 帖子，查找值得互动的帖子和评论，排队点赞、评论和人脉邀请，搜索潜在客户并查看数据。
+  icon: icon.svg
+  icon_dark: icon-dark.svg
+  tags:
+  - social
+  - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Taplio API key
+      zh_Hans: Taplio API 密钥
+    placeholder:
+      en_US: Paste your Taplio API key
+      zh_Hans: 粘贴你的 Taplio API 密钥
+    help:
+      en_US: Find your API key in Taplio under Settings > Integrations. The API is available on paid Taplio plans.
+      zh_Hans: 在 Taplio 的 Settings > Integrations 中找到你的 API 密钥。API 仅对付费套餐开放。
+    url: https://app.taplio.com/settings?tab=integrations
+tools:
+- tools/create_post_draft.yaml
+- tools/update_post_draft.yaml
+- tools/get_post_draft.yaml
+- tools/list_post_drafts.yaml
+- tools/delete_post_draft.yaml
+- tools/attach_media_to_draft.yaml
+- tools/schedule_post.yaml
+- tools/publish_post_now.yaml
+- tools/unschedule_post.yaml
+- tools/get_post.yaml
+- tools/list_posts.yaml
+- tools/create_comment_draft.yaml
+- tools/update_comment_draft.yaml
+- tools/get_comment_draft.yaml
+- tools/list_comment_drafts.yaml
+- tools/delete_comment_draft.yaml
+- tools/send_comment_draft.yaml
+- tools/cancel_comment.yaml
+- tools/list_posted_comments.yaml
+- tools/find_posts_to_comment.yaml
+- tools/list_curated_feeds.yaml
+- tools/find_comments_to_reply.yaml
+- tools/like_post.yaml
+- tools/get_like.yaml
+- tools/cancel_like.yaml
+- tools/send_connection_request.yaml
+- tools/get_connection_request.yaml
+- tools/list_connection_requests.yaml
+- tools/cancel_connection_request.yaml
+- tools/search_inspiration.yaml
+- tools/find_leads.yaml
+- tools/get_account_analytics.yaml
+- tools/get_post_analytics.yaml
+extra:
+  python:
+    source: provider/taplio.py

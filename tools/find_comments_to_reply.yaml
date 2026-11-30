@@ -1,0 +1,47 @@
+identity:
+  name: find_comments_to_reply
+  author: taplio
+  label:
+    en_US: Find Comments to Reply To
+    zh_Hans: 查找值得回复的评论
+description:
+  human:
+    en_US: Finds comments on LinkedIn posts that are still worth a reply. The user's own comments and the ones already answered are left out. Requires the Growth plan or above.
+    zh_Hans: 查找 LinkedIn 帖子下仍值得回复的评论，已排除用户自己的评论和已回复的评论。需要 Growth 及以上套餐。
+  llm: Finds comments on LinkedIn posts that are still worth a reply. The user's own comments and the ones already answered are left out. Requires the Growth plan or above.
+parameters:
+- name: post_ids
+  type: string
+  required: true
+  label:
+    en_US: Posts
+    zh_Hans: 帖子
+  human_description:
+    en_US: 1 to 10 LinkedIn post URLs or urns, separated by commas.
+  llm_description: 1 to 10 LinkedIn post URLs or urns, separated by commas.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Max Results
+    zh_Hans: 最大结果数
+  human_description:
+    en_US: How many items to return, from 1 to 50. Defaults to 10.
+  llm_description: How many items to return, from 1 to 50. Defaults to 10.
+  form: llm
+  default: 10
+  min: 1
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: Cursor
+    zh_Hans: 分页游标
+  human_description:
+    en_US: Optional. The next_cursor value from a previous call, to get the next page.
+  llm_description: Optional. The next_cursor value from a previous call, to get the next page.
+  form: llm
+extra:
+  python:
+    source: tools/find_comments_to_reply.py

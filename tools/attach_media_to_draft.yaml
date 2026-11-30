@@ -1,0 +1,45 @@
+identity:
+  name: attach_media_to_draft
+  author: taplio
+  label:
+    en_US: Attach Media to Post Draft
+    zh_Hans: 为草稿添加媒体
+description:
+  human:
+    en_US: Attaches an image, video, GIF or PDF to a Taplio post draft from a public URL. Taplio downloads the file itself.
+    zh_Hans: 通过公开链接为 Taplio 帖子草稿添加图片、视频、GIF 或 PDF，由 Taplio 下载该文件。
+  llm: Attaches an image, video, GIF or PDF to a Taplio post draft from a public URL. Taplio downloads the file itself.
+parameters:
+- name: draft_id
+  type: string
+  required: true
+  label:
+    en_US: Draft ID
+    zh_Hans: 草稿 ID
+  human_description:
+    en_US: The ID of a Taplio post draft, as returned by Create Post Draft or List Post Drafts.
+  llm_description: The ID of a Taplio post draft, as returned by Create Post Draft or List Post Drafts.
+  form: llm
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: Media URL
+    zh_Hans: 媒体链接
+  human_description:
+    en_US: A public https URL of the image, video, GIF or PDF to attach.
+  llm_description: A public https URL of the image, video, GIF or PDF to attach.
+  form: llm
+- name: document_title
+  type: string
+  required: false
+  label:
+    en_US: Document Title
+    zh_Hans: 文档标题
+  human_description:
+    en_US: Optional. The title LinkedIn shows for a PDF. Defaults to the file name.
+  llm_description: Optional. The title LinkedIn shows for a PDF. Defaults to the file name.
+  form: llm
+extra:
+  python:
+    source: tools/attach_media_to_draft.py

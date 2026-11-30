@@ -1,0 +1,68 @@
+identity:
+  name: list_comment_drafts
+  author: taplio
+  label:
+    en_US: List Comment Drafts
+    zh_Hans: 列出评论草稿
+description:
+  human:
+    en_US: Lists the Taplio comment drafts, newest first. Requires the Growth plan or above.
+    zh_Hans: 列出 Taplio 评论草稿，最新的在前。需要 Growth 及以上套餐。
+  llm: Lists the Taplio comment drafts, newest first. Requires the Growth plan or above.
+parameters:
+- name: status
+  type: select
+  required: false
+  label:
+    en_US: Status
+    zh_Hans: 状态
+  human_description:
+    en_US: Optional. Only comment drafts with this status.
+  llm_description: Optional. Only comment drafts with this status.
+  form: llm
+  options:
+  - value: draft
+    label:
+      en_US: Draft
+      zh_Hans: 草稿
+  - value: pending
+    label:
+      en_US: Queued
+      zh_Hans: 排队中
+  - value: posted
+    label:
+      en_US: Posted
+      zh_Hans: 已发布
+  - value: failed
+    label:
+      en_US: Failed
+      zh_Hans: 失败
+  - value: cancelled
+    label:
+      en_US: Cancelled
+      zh_Hans: 已取消
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Max Results
+    zh_Hans: 最大结果数
+  human_description:
+    en_US: How many items to return, from 1 to 50. Defaults to 10.
+  llm_description: How many items to return, from 1 to 50. Defaults to 10.
+  form: llm
+  default: 10
+  min: 1
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: Cursor
+    zh_Hans: 分页游标
+  human_description:
+    en_US: Optional. The next_cursor value from a previous call, to get the next page.
+  llm_description: Optional. The next_cursor value from a previous call, to get the next page.
+  form: llm
+extra:
+  python:
+    source: tools/list_comment_drafts.py

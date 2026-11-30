@@ -1,0 +1,25 @@
+identity:
+  name: unschedule_post
+  author: taplio
+  label:
+    en_US: Unschedule Post
+    zh_Hans: 取消排期
+description:
+  human:
+    en_US: Takes a scheduled post out of the Taplio queue and turns it back into a draft. Requires the Starter plan or above.
+    zh_Hans: 将已排期的帖子移出 Taplio 队列并恢复为草稿。需要 Starter 及以上套餐。
+  llm: Takes a scheduled post out of the Taplio queue and turns it back into a draft. Requires the Starter plan or above.
+parameters:
+- name: draft_id
+  type: string
+  required: true
+  label:
+    en_US: Scheduled Post ID
+    zh_Hans: 草稿 ID
+  human_description:
+    en_US: The ID of a scheduled post, as returned by Schedule Post or List Posts.
+  llm_description: The ID of a scheduled post, as returned by Schedule Post or List Posts.
+  form: llm
+extra:
+  python:
+    source: tools/unschedule_post.py

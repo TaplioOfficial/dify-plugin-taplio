@@ -1,0 +1,25 @@
+identity:
+  name: create_post_draft
+  author: taplio
+  label:
+    en_US: Create Post Draft
+    zh_Hans: 创建帖子草稿
+description:
+  human:
+    en_US: Creates a LinkedIn post draft in Taplio. Nothing is published until the draft is scheduled or published.
+    zh_Hans: 在 Taplio 中创建 LinkedIn 帖子草稿。草稿在排期或发布之前不会公开。
+  llm: Creates a LinkedIn post draft in Taplio. Nothing is published until the draft is scheduled or published.
+parameters:
+- name: content
+  type: string
+  required: true
+  label:
+    en_US: Post Text
+    zh_Hans: 帖子正文
+  human_description:
+    en_US: The text of the post, up to 3,000 characters.
+  llm_description: The text of the post, up to 3,000 characters.
+  form: llm
+extra:
+  python:
+    source: tools/create_post_draft.py

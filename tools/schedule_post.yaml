@@ -1,0 +1,35 @@
+identity:
+  name: schedule_post
+  author: taplio
+  label:
+    en_US: Schedule Post
+    zh_Hans: 排期发布
+description:
+  human:
+    en_US: Schedules a Taplio post draft. Taplio publishes it on LinkedIn at the chosen time. Requires the Starter plan or above.
+    zh_Hans: 为 Taplio 帖子草稿排期，Taplio 会在指定时间发布到 LinkedIn。需要 Starter 及以上套餐。
+  llm: Schedules a Taplio post draft. Taplio publishes it on LinkedIn at the chosen time. Requires the Starter plan or above.
+parameters:
+- name: draft_id
+  type: string
+  required: true
+  label:
+    en_US: Draft ID
+    zh_Hans: 草稿 ID
+  human_description:
+    en_US: The ID of a Taplio post draft, as returned by Create Post Draft or List Post Drafts.
+  llm_description: The ID of a Taplio post draft, as returned by Create Post Draft or List Post Drafts.
+  form: llm
+- name: scheduled_for
+  type: string
+  required: true
+  label:
+    en_US: Publish At
+    zh_Hans: 发布时间
+  human_description:
+    en_US: When Taplio should publish the post, in ISO 8601 format with a time zone, such as 2026-12-01T08:00:00Z.
+  llm_description: When Taplio should publish the post, in ISO 8601 format with a time zone, such as 2026-12-01T08:00:00Z.
+  form: llm
+extra:
+  python:
+    source: tools/schedule_post.py

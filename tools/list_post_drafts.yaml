@@ -1,0 +1,37 @@
+identity:
+  name: list_post_drafts
+  author: taplio
+  label:
+    en_US: List Post Drafts
+    zh_Hans: 列出帖子草稿
+description:
+  human:
+    en_US: Lists the Taplio post drafts, newest first.
+    zh_Hans: 列出 Taplio 帖子草稿，最新的在前。
+  llm: Lists the Taplio post drafts, newest first.
+parameters:
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Max Results
+    zh_Hans: 最大结果数
+  human_description:
+    en_US: How many items to return, from 1 to 50. Defaults to 10.
+  llm_description: How many items to return, from 1 to 50. Defaults to 10.
+  form: llm
+  default: 10
+  min: 1
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: Cursor
+    zh_Hans: 分页游标
+  human_description:
+    en_US: Optional. The next_cursor value from a previous call, to get the next page.
+  llm_description: Optional. The next_cursor value from a previous call, to get the next page.
+  form: llm
+extra:
+  python:
+    source: tools/list_post_drafts.py

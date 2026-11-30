@@ -1,0 +1,25 @@
+identity:
+  name: cancel_connection_request
+  author: taplio
+  label:
+    en_US: Cancel Connection Request
+    zh_Hans: 取消人脉邀请
+description:
+  human:
+    en_US: Cancels a connection request that Taplio has queued but not sent yet. Requires the Pro plan.
+    zh_Hans: 取消 Taplio 已排队但尚未发送的人脉邀请。需要 Pro 套餐。
+  llm: Cancels a connection request that Taplio has queued but not sent yet. Requires the Pro plan.
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: LinkedIn Username
+    zh_Hans: LinkedIn 用户名
+  human_description:
+    en_US: 'The public username at the end of the profile URL: jane-doe for linkedin.com/in/jane-doe.'
+  llm_description: 'The public username at the end of the profile URL: jane-doe for linkedin.com/in/jane-doe.'
+  form: llm
+extra:
+  python:
+    source: tools/cancel_connection_request.py

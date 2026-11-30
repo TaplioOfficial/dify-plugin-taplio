@@ -1,0 +1,147 @@
+identity:
+  name: find_leads
+  author: taplio
+  label:
+    en_US: Find Leads
+    zh_Hans: 查找潜在客户
+description:
+  human:
+    en_US: Searches the Taplio lead database for LinkedIn profiles that match the filters. Requires the Pro plan. Each lead returned counts toward a daily allowance of 1,000 leads (100 on the free trial).
+    zh_Hans: 在 Taplio 潜在客户数据库中搜索符合条件的 LinkedIn 个人资料。需要 Pro 套餐。每返回一条计入每日 1,000 条额度（免费试用 100 条）。
+  llm: Searches the Taplio lead database for LinkedIn profiles that match the filters. Requires the Pro plan. Each lead returned counts toward a daily allowance of 1,000 leads (100 on the free trial).
+parameters:
+- name: q
+  type: string
+  required: false
+  label:
+    en_US: Keywords
+    zh_Hans: 关键词
+  human_description:
+    en_US: Optional. Up to 5 keywords separated by commas, matched in the name, headline, current company and skills.
+  llm_description: Optional. Up to 5 keywords separated by commas, matched in the name, headline, current company and skills.
+  form: llm
+- name: job_title
+  type: string
+  required: false
+  label:
+    en_US: Job Titles
+    zh_Hans: 职位
+  human_description:
+    en_US: Optional. Current job titles, such as Head of Growth. Separate several values with a semicolon (;).
+  llm_description: Optional. Current job titles, such as Head of Growth. Separate several values with a semicolon (;).
+  form: llm
+- name: job_level
+  type: string
+  required: false
+  label:
+    en_US: Seniority
+    zh_Hans: 职级
+  human_description:
+    en_US: 'Optional. One or more of: Ownership / Firm Leadership; Executive Leadership; Department Leadership; People Management / Leadership; Upper Mid-Level / Experienced IC; Mid-Level (Individual Contributor); Entry-Level. Separate several values with a semicolon (;).'
+  llm_description: 'Optional. One or more of: Ownership / Firm Leadership; Executive Leadership; Department Leadership; People Management / Leadership; Upper Mid-Level / Experienced IC; Mid-Level (Individual Contributor); Entry-Level. Separate several values with a semicolon (;).'
+  form: llm
+- name: department
+  type: string
+  required: false
+  label:
+    en_US: Departments
+    zh_Hans: 部门
+  human_description:
+    en_US: 'Optional. One or more of: Sales; Marketing; Engineering; Operations; Finance / Legal / Admin; Human Resources; Customer service; Other. Separate several values with a semicolon (;).'
+  llm_description: 'Optional. One or more of: Sales; Marketing; Engineering; Operations; Finance / Legal / Admin; Human Resources; Customer service; Other. Separate several values with a semicolon (;).'
+  form: llm
+- name: industry
+  type: string
+  required: false
+  label:
+    en_US: Company Industries
+    zh_Hans: 公司行业
+  human_description:
+    en_US: 'Optional. One or more of: Professional Services; Manufacturing; Financial Services; Technology, Information and Media; Government Administration; Hospitals and Health Care; Education; Retail; Accommodation Services; Transportation, Logistics, Supply Chain and Storage; Construction; Administrative and Support Services; Consumer Services; Entertainment Providers; Oil, Gas, and Mining; Real Estate and Equipment Rental Services; Wholesale; Utilities; Farming, Ranching, Forestry; Holding Companies. Separate several values with a semicolon (;).'
+  llm_description: 'Optional. One or more of: Professional Services; Manufacturing; Financial Services; Technology, Information and Media; Government Administration; Hospitals and Health Care; Education; Retail; Accommodation Services; Transportation, Logistics, Supply Chain and Storage; Construction; Administrative and Support Services; Consumer Services; Entertainment Providers; Oil, Gas, and Mining; Real Estate and Equipment Rental Services; Wholesale; Utilities; Farming, Ranching, Forestry; Holding Companies. Separate several values with a semicolon (;).'
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Countries
+    zh_Hans: 国家
+  human_description:
+    en_US: Optional. English country names, such as France or United States. Separate several values with a semicolon (;).
+  llm_description: Optional. English country names, such as France or United States. Separate several values with a semicolon (;).
+  form: llm
+- name: company_name
+  type: string
+  required: false
+  label:
+    en_US: Company Names
+    zh_Hans: 公司名称
+  human_description:
+    en_US: Optional. Whole current company names as shown on LinkedIn. Separate several values with a semicolon (;).
+  llm_description: Optional. Whole current company names as shown on LinkedIn. Separate several values with a semicolon (;).
+  form: llm
+- name: company_size_min
+  type: number
+  required: false
+  label:
+    en_US: Minimum Company Size
+    zh_Hans: 最小公司规模
+  human_description:
+    en_US: Optional. Only leads whose current company has at least this many employees.
+  llm_description: Optional. Only leads whose current company has at least this many employees.
+  form: llm
+- name: company_size_max
+  type: number
+  required: false
+  label:
+    en_US: Maximum Company Size
+    zh_Hans: 最大公司规模
+  human_description:
+    en_US: Optional. Only leads whose current company has at most this many employees.
+  llm_description: Optional. Only leads whose current company has at most this many employees.
+  form: llm
+- name: followers_min
+  type: number
+  required: false
+  label:
+    en_US: Minimum Followers
+    zh_Hans: 最少关注者
+  human_description:
+    en_US: Optional. Only leads with at least this many LinkedIn followers.
+  llm_description: Optional. Only leads with at least this many LinkedIn followers.
+  form: llm
+- name: followers_max
+  type: number
+  required: false
+  label:
+    en_US: Maximum Followers
+    zh_Hans: 最多关注者
+  human_description:
+    en_US: Optional. Only leads with at most this many LinkedIn followers.
+  llm_description: Optional. Only leads with at most this many LinkedIn followers.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Max Results
+    zh_Hans: 最大结果数
+  human_description:
+    en_US: How many items to return, from 1 to 100. Defaults to 10.
+  llm_description: How many items to return, from 1 to 100. Defaults to 10.
+  form: llm
+  default: 10
+  min: 1
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: Cursor
+    zh_Hans: 分页游标
+  human_description:
+    en_US: Optional. The next_cursor value from a previous call, to get the next page.
+  llm_description: Optional. The next_cursor value from a previous call, to get the next page.
+  form: llm
+extra:
+  python:
+    source: tools/find_leads.py

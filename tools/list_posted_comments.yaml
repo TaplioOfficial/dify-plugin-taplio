@@ -1,0 +1,47 @@
+identity:
+  name: list_posted_comments
+  author: taplio
+  label:
+    en_US: List Posted Comments
+    zh_Hans: 列出已发布的评论
+description:
+  human:
+    en_US: Lists the comments the user posted on LinkedIn through Taplio. Requires the Growth plan or above.
+    zh_Hans: 列出用户通过 Taplio 在 LinkedIn 上发布的评论。需要 Growth 及以上套餐。
+  llm: Lists the comments the user posted on LinkedIn through Taplio. Requires the Growth plan or above.
+parameters:
+- name: post_urn
+  type: string
+  required: false
+  label:
+    en_US: Post URN
+    zh_Hans: 帖子 URN
+  human_description:
+    en_US: Optional. Only comments on this post.
+  llm_description: Optional. Only comments on this post.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Max Results
+    zh_Hans: 最大结果数
+  human_description:
+    en_US: How many items to return, from 1 to 50. Defaults to 10.
+  llm_description: How many items to return, from 1 to 50. Defaults to 10.
+  form: llm
+  default: 10
+  min: 1
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: Cursor
+    zh_Hans: 分页游标
+  human_description:
+    en_US: Optional. The next_cursor value from a previous call, to get the next page.
+  llm_description: Optional. The next_cursor value from a previous call, to get the next page.
+  form: llm
+extra:
+  python:
+    source: tools/list_posted_comments.py

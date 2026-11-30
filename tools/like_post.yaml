@@ -1,0 +1,25 @@
+identity:
+  name: like_post
+  author: taplio
+  label:
+    en_US: Like Post or Comment
+    zh_Hans: 点赞帖子或评论
+description:
+  human:
+    en_US: Queues a like on a LinkedIn post or comment under the user's name. Taplio sends it shortly after; it can be cancelled until then. Requires the Growth plan or above.
+    zh_Hans: 以用户身份为 LinkedIn 帖子或评论点赞并加入队列，稍后发送，在此之前可以取消。需要 Growth 及以上套餐。
+  llm: 'Queues a like on a LinkedIn post or comment under the user''s name. Taplio sends it shortly after; it can be cancelled until then. Requires the Growth plan or above. This acts on LinkedIn under the user''s name: only call it when the user explicitly asked for it.'
+parameters:
+- name: post_urn
+  type: string
+  required: true
+  label:
+    en_US: Post URL or URN
+    zh_Hans: 帖子链接或 URN
+  human_description:
+    en_US: The post URL (linkedin.com or lnkd.in) or its urn, such as urn:li:activity:7361375991576829952.
+  llm_description: The post URL (linkedin.com or lnkd.in) or its urn, such as urn:li:activity:7361375991576829952.
+  form: llm
+extra:
+  python:
+    source: tools/like_post.py

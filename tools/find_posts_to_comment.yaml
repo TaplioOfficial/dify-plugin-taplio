@@ -1,0 +1,70 @@
+identity:
+  name: find_posts_to_comment
+  author: taplio
+  label:
+    en_US: Find Posts to Comment On
+    zh_Hans: 查找值得评论的帖子
+description:
+  human:
+    en_US: 'Finds LinkedIn posts worth engaging with: the user''s own recent posts, a curated creator feed or the For You selection. Requires the Growth plan or above.'
+    zh_Hans: 查找值得互动的 LinkedIn 帖子：用户自己的近期帖子、精选创作者信息流或 For You 推荐。需要 Growth 及以上套餐。
+  llm: 'Finds LinkedIn posts worth engaging with: the user''s own recent posts, a curated creator feed or the For You selection. Requires the Growth plan or above.'
+parameters:
+- name: source
+  type: select
+  required: false
+  label:
+    en_US: Source
+    zh_Hans: 来源
+  human_description:
+    en_US: Optional. Where to look. Defaults to the user's own recent posts.
+  llm_description: Optional. Where to look. Defaults to the user's own recent posts.
+  form: llm
+  options:
+  - value: my_posts
+    label:
+      en_US: My recent posts
+      zh_Hans: 我的近期帖子
+  - value: curated_feed
+    label:
+      en_US: A curated creator feed
+      zh_Hans: 精选创作者信息流
+  - value: for_you
+    label:
+      en_US: My For You selection
+      zh_Hans: For You 推荐
+- name: feed
+  type: string
+  required: false
+  label:
+    en_US: Curated Feed ID
+    zh_Hans: 精选信息流 ID
+  human_description:
+    en_US: 'Optional. Only with the curated feed source: a feed id from List Curated Feeds.'
+  llm_description: 'Optional. Only with the curated feed source: a feed id from List Curated Feeds.'
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Max Results
+    zh_Hans: 最大结果数
+  human_description:
+    en_US: How many items to return, from 1 to 50. Defaults to 10.
+  llm_description: How many items to return, from 1 to 50. Defaults to 10.
+  form: llm
+  default: 10
+  min: 1
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: Cursor
+    zh_Hans: 分页游标
+  human_description:
+    en_US: Optional. The next_cursor value from a previous call, to get the next page.
+  llm_description: Optional. The next_cursor value from a previous call, to get the next page.
+  form: llm
+extra:
+  python:
+    source: tools/find_posts_to_comment.py

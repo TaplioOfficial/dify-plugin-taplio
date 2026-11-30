@@ -1,0 +1,25 @@
+identity:
+  name: get_comment_draft
+  author: taplio
+  label:
+    en_US: Get Comment Draft
+    zh_Hans: 获取评论草稿
+description:
+  human:
+    en_US: 'Gets a Taplio comment draft with its status: draft, pending, posted, failed or cancelled. Requires the Growth plan or above.'
+    zh_Hans: 获取 Taplio 评论草稿及其状态（draft、pending、posted、failed 或 cancelled）。需要 Growth 及以上套餐。
+  llm: 'Gets a Taplio comment draft with its status: draft, pending, posted, failed or cancelled. Requires the Growth plan or above.'
+parameters:
+- name: comment_draft_id
+  type: string
+  required: true
+  label:
+    en_US: Comment Draft ID
+    zh_Hans: 评论草稿 ID
+  human_description:
+    en_US: The ID of a Taplio comment draft, as returned by Create Comment Draft or List Comment Drafts.
+  llm_description: The ID of a Taplio comment draft, as returned by Create Comment Draft or List Comment Drafts.
+  form: llm
+extra:
+  python:
+    source: tools/get_comment_draft.py

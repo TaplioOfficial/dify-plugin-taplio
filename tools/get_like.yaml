@@ -1,0 +1,25 @@
+identity:
+  name: get_like
+  author: taplio
+  label:
+    en_US: Get Like
+    zh_Hans: 获取点赞
+description:
+  human:
+    en_US: Gets a like queued through Taplio with its status. Requires the Growth plan or above.
+    zh_Hans: 获取通过 Taplio 排队的点赞及其状态。需要 Growth 及以上套餐。
+  llm: Gets a like queued through Taplio with its status. Requires the Growth plan or above.
+parameters:
+- name: post_urn
+  type: string
+  required: true
+  label:
+    en_US: Post URN
+    zh_Hans: 帖子 URN
+  human_description:
+    en_US: The post_urn returned by Like Post or Comment, such as urn:li:activity:7361375991576829952.
+  llm_description: The post_urn returned by Like Post or Comment, such as urn:li:activity:7361375991576829952.
+  form: llm
+extra:
+  python:
+    source: tools/get_like.py

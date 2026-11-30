@@ -1,0 +1,25 @@
+identity:
+  name: publish_post_now
+  author: taplio
+  label:
+    en_US: Publish Post Now
+    zh_Hans: 立即发布
+description:
+  human:
+    en_US: Publishes a Taplio post draft on LinkedIn right away, under the user's name. Taplio sends it within minutes. Requires the Starter plan or above.
+    zh_Hans: 立即以用户身份将 Taplio 帖子草稿发布到 LinkedIn，几分钟内发出。需要 Starter 及以上套餐。
+  llm: 'Publishes a Taplio post draft on LinkedIn right away, under the user''s name. Taplio sends it within minutes. Requires the Starter plan or above. This acts on LinkedIn under the user''s name: only call it when the user explicitly asked for it.'
+parameters:
+- name: draft_id
+  type: string
+  required: true
+  label:
+    en_US: Draft ID
+    zh_Hans: 草稿 ID
+  human_description:
+    en_US: The ID of a Taplio post draft, as returned by Create Post Draft or List Post Drafts.
+  llm_description: The ID of a Taplio post draft, as returned by Create Post Draft or List Post Drafts.
+  form: llm
+extra:
+  python:
+    source: tools/publish_post_now.py

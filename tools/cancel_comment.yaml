@@ -1,0 +1,25 @@
+identity:
+  name: cancel_comment
+  author: taplio
+  label:
+    en_US: Cancel Queued Comment
+    zh_Hans: 取消排队中的评论
+description:
+  human:
+    en_US: Cancels a comment that Taplio has queued but not posted yet. Requires the Growth plan or above.
+    zh_Hans: 取消 Taplio 已排队但尚未发布的评论。需要 Growth 及以上套餐。
+  llm: Cancels a comment that Taplio has queued but not posted yet. Requires the Growth plan or above.
+parameters:
+- name: comment_draft_id
+  type: string
+  required: true
+  label:
+    en_US: Comment Draft ID
+    zh_Hans: 评论草稿 ID
+  human_description:
+    en_US: The ID of a Taplio comment draft, as returned by Create Comment Draft or List Comment Drafts.
+  llm_description: The ID of a Taplio comment draft, as returned by Create Comment Draft or List Comment Drafts.
+  form: llm
+extra:
+  python:
+    source: tools/cancel_comment.py
